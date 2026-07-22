@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>Point de livraison rattaché à un compte (1:N).</description>
+    <label>Delivery Point</label>
+    <pluralLabel>Delivery Points</pluralLabel>
+    <nameField>
+        <label>Delivery Point Name</label>
+        <type>Text</type>
+    </nameField>
+    <sharingModel>ControlledByParent</sharingModel>
+</CustomObject>

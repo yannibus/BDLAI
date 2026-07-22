@@ -1,0 +1,86 @@
+<template>
+    <article class={cardClass}>
+        <div class="slds-card__header slds-grid bdl-card__header">
+            <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                <div class="slds-media__figure">
+                    <lightning-icon icon-name="standard:document" size="small" alternative-text=""></lightning-icon>
+                </div>
+                <div class="slds-media__body">
+                    <p class="slds-truncate slds-text-heading_small" title={card.title}>{card.title}</p>
+                    <lightning-badge label={statusLabel} class={badgeClass}></lightning-badge>
+                </div>
+            </header>
+            <div class="slds-no-flex">
+                <lightning-button-icon
+                    icon-name="utility:close"
+                    alternative-text={label.remove}
+                    variant="border-filled"
+                    size="small"
+                    onclick={handleRemove}
+                    title={label.removeTooltip}
+                ></lightning-button-icon>
+            </div>
+        </div>
+
+        <div class="slds-card__body slds-card__body_inner">
+            <template lwc:if={isProcessing}>
+                <div class="bdl-card__skeleton">
+                    <div class="bdl-card__skeleton-line"></div>
+                    <div class="bdl-card__skeleton-line bdl-card__skeleton-line--short"></div>
+                    <div class="bdl-card__skeleton-line"></div>
+                    <div class="bdl-card__skeleton-line bdl-card__skeleton-line--short"></div>
+                </div>
+            </template>
+
+            <template lwc:if={isError}>
+                <div class="slds-box slds-box_x-small slds-theme_error">
+                    <div class="slds-media slds-media_center">
+                        <div class="slds-media__figure">
+                            <lightning-icon icon-name="utility:error" size="x-small" variant="inverse" alternative-text=""></lightning-icon>
+                        </div>
+                        <div class="slds-media__body">{card.errorMessage}</div>
+                    </div>
+                    <div class="slds-m-top_x-small">
+                        <lightning-button variant="neutral" label={label.retry} icon-name="utility:refresh" onclick={handleRetry}></lightning-button>
+                    </div>
+                </div>
+            </template>
+
+            <template lwc:if={isEditable}>
+                <lightning-input label={label.company} required value={card.company} data-field="company" onchange={handleFieldChange} class="slds-form-element_stacked"></lightning-input>
+                <lightning-input label={label.siret} value={card.siret} data-field="siret" onchange={handleFieldChange} class="slds-form-element_stacked"></lightning-input>
+                <lightning-input label={label.siteName} value={card.siteName} data-field="siteName" onchange={handleFieldChange} class="slds-form-element_stacked"></lightning-input>
+                <lightning-input label={label.street} value={card.street} data-field="street" onchange={handleFieldChange} class="slds-form-element_stacked"></lightning-input>
+                <lightning-input label={label.postalCode} value={card.postalCode} data-field="postalCode" onchange={handleFieldChange} class="slds-form-element_stacked"></lightning-input>
+                <lightning-input label={label.city} value={card.city} data-field="city" onchange={handleFieldChange} class="slds-form-element_stacked"></lightning-input>
+                <lightning-input label={label.siteContact} value={card.siteContact} data-field="siteContact" onchange={handleFieldChange} class="slds-form-element_stacked"></lightning-input>
+                <lightning-input type="tel" label={label.phone} value={card.phone} data-field="phone" onchange={handleFieldChange} class="slds-form-element_stacked"></lightning-input>
+                <template lwc:if={hasMap}>
+                    <div class="bdl-card__map slds-m-top_small">
+                        <lightning-map map-markers={mapMarkers} zoom-level="14"></lightning-map>
+                    </div>
+                </template>
+            </template>
+
+            <template lwc:if={isDone}>
+                <ul class="slds-list_vertical slds-list_vertical-space">
+                    <li class="slds-item slds-grid slds-grid_vertical-align-center">
+                        <lightning-icon icon-name="standard:account" size="small" alternative-text="" class="slds-m-right_small"></lightning-icon>
+                        <span class="slds-truncate slds-grow">{accountResultLabel}</span>
+                        <a href={accountUrl} target="_blank" rel="noopener" class="slds-col_bump-left">{label.viewAccount}</a>
+                    </li>
+                    <li class="slds-item slds-grid slds-grid_vertical-align-center">
+                        <lightning-icon icon-name="standard:location" size="small" alternative-text="" class="slds-m-right_small"></lightning-icon>
+                        <span class="slds-truncate slds-grow">{pointResultLabel}</span>
+                        <a href={deliveryPointUrl} target="_blank" rel="noopener" class="slds-col_bump-left">{label.viewDeliveryPoint}</a>
+                    </li>
+                </ul>
+                <template lwc:if={hasMap}>
+                    <div class="bdl-card__map slds-m-top_small">
+                        <lightning-map map-markers={mapMarkers} zoom-level="14"></lightning-map>
+                    </div>
+                </template>
+            </template>
+        </div>
+    </article>
+</template>

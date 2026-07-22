@@ -1,0 +1,21 @@
+<template>
+    <lightning-card icon-name="standard:location" title={label.title}>
+        <div class="slds-card__body slds-card__body_inner">
+            <template lwc:if={hasAddress}>
+                <div class="bdl-map">
+                    <lightning-map
+                        map-markers={mapMarkers}
+                        zoom-level="14"
+                        list-view="hidden"
+                    ></lightning-map>
+                </div>
+            </template>
+            <template lwc:else>
+                <div class="slds-illustration slds-illustration_small slds-text-align_center slds-p-vertical_medium">
+                    <lightning-icon icon-name="utility:location" size="small" alternative-text=""></lightning-icon>
+                    <p class="slds-text-body_regular slds-m-top_x-small">{label.empty}</p>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

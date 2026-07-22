@@ -1,0 +1,60 @@
+.bdl-card {
+    height: 100%;
+    margin: 0;
+}
+
+.bdl-card--error {
+    border-inline-start: var(--slds-g-sizing-border-3, 3px) solid var(--slds-g-color-error-1, #ba0517);
+}
+
+.bdl-card__header {
+    justify-content: space-between;
+    align-items: center;
+}
+
+.bdl-card__skeleton {
+    display: flex;
+    flex-direction: column;
+    gap: var(--slds-g-spacing-3, 0.75rem);
+}
+
+.bdl-card__skeleton-line {
+    height: var(--slds-g-spacing-3, 0.75rem);
+    border-radius: var(--slds-g-radius-border-1, 0.25rem);
+    background: linear-gradient(
+        90deg,
+        var(--slds-g-color-surface-container-2, #e5e5e5) 0%,
+        var(--slds-g-color-surface-container-1, #f3f3f3) 50%,
+        var(--slds-g-color-surface-container-2, #e5e5e5) 100%
+    );
+    background-size: 200% 100%;
+    animation: bdl-shimmer 1.4s ease-in-out infinite;
+}
+
+.bdl-card__skeleton-line--short {
+    width: 60%;
+}
+
+@keyframes bdl-shimmer {
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+.bdl-card__map {
+    height: 12rem;
+}
+
+.bdl-card__map lightning-map {
+    height: 12rem;
+    display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bdl-card__skeleton-line {
+        animation: none;
+    }
+}

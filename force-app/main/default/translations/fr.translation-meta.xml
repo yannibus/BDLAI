@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Translations xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customLabels>
+        <label>Bons de livraison → Comptes &amp; Points de livraison</label>
+        <name>BDL_Title</name>
+    </customLabels>
+    <customLabels>
+        <label>Déposez vos bons de livraison, l'IA extrait le destinataire et l'adresse de livraison, vous validez et créez les enregistrements en un clic.</label>
+        <name>BDL_Subtitle</name>
+    </customLabels>
+    <customLabels>
+        <label>prêts sur</label>
+        <name>BDL_CounterReadyOf</name>
+    </customLabels>
+    <customLabels>
+        <label>Ajouter d'autres bons</label>
+        <name>BDL_AddMore</name>
+    </customLabels>
+    <customLabels>
+        <label>Tout effacer</label>
+        <name>BDL_ClearAll</name>
+    </customLabels>
+    <customLabels>
+        <label>Traiter</label>
+        <name>BDL_Process</name>
+    </customLabels>
+    <customLabels>
+        <label>Traiter 1 bon de livraison</label>
+        <name>BDL_Process_Singular</name>
+    </customLabels>
+    <customLabels>
+        <label>Traiter</label>
+        <name>BDL_Process_PluralPrefix</name>
+    </customLabels>
+    <customLabels>
+        <label>bons de livraison</label>
+        <name>BDL_Process_PluralSuffix</name>
+    </customLabels>
+    <customLabels>
+        <label>Analyse des bons en cours...</label>
+        <name>BDL_Analyzing</name>
+    </customLabels>
+    <customLabels>
+        <label>Traitement en cours</label>
+        <name>BDL_ProcessingAlt</name>
+    </customLabels>
+    <customLabels>
+        <label>1 bon de livraison prêt à traiter.</label>
+        <name>BDL_ReadyInfo_Singular</name>
+    </customLabels>
+    <customLabels>
+        <label>bons de livraison prêts à traiter.</label>
+        <name>BDL_ReadyInfo_PluralSuffix</name>
+    </customLabels>
+    <customLabels>
+        <label>Déposez vos bons de livraison</label>
+        <name>BDL_Drop_Title</name>
+    </customLabels>
+    <customLabels>
+        <label>ou cliquez pour parcourir — PDF, JPG, PNG — plusieurs à la fois</label>
+        <name>BDL_Drop_Hint</name>
+    </customLabels>
+    <customLabels>
+        <label>Retirer</label>
+        <name>BDL_Card_Remove</name>
+    </customLabels>
+    <customLabels>
+        <label>Retirer ce bon de livraison</label>
+        <name>BDL_Card_RemoveTooltip</name>
+    </customLabels>
+    <customLabels>
+        <label>Réessayer</label>
+        <name>BDL_Card_Retry</name>
+    </customLabels>
+    <customLabels>
+        <label>Société</label>
+        <name>BDL_Card_Company</name>
+    </customLabels>
+    <customLabels>
+        <label>SIRET</label>
+        <name>BDL_Card_Siret</name>
+    </customLabels>
+    <customLabels>
+        <label>Nom du site</label>
+        <name>BDL_Card_SiteName</name>
+    </customLabels>
+    <customLabels>
+        <label>Rue</label>
+        <name>BDL_Card_Street</name>
+    </customLabels>
+    <customLabels>
+        <label>Code postal</label>
+        <name>BDL_Card_PostalCode</name>
+    </customLabels>
+    <customLabels>
+        <label>Ville</label>
+        <name>BDL_Card_City</name>
+    </customLabels>
+    <customLabels>
+        <label>Pays</label>
+        <name>BDL_Card_Country</name>
+    </customLabels>
+    <customLabels>
+        <label>Contact sur site</label>
+        <name>BDL_Card_SiteContact</name>
+    </customLabels>
+    <customLabels>
+        <label>Téléphone</label>
+        <name>BDL_Card_Phone</name>
+    </customLabels>
+    <customLabels>
+        <label>Voir le compte</label>
+        <name>BDL_Card_ViewAccount</name>
+    </customLabels>
+    <customLabels>
+        <label>Voir le point de livraison</label>
+        <name>BDL_Card_ViewDeliveryPoint</name>
+    </customLabels>
+    <customLabels>
+        <label>Téléchargement...</label>
+        <name>BDL_Status_Uploading</name>
+    </customLabels>
+    <customLabels>
+        <label>Analyse IA...</label>
+        <name>BDL_Status_Processing</name>
+    </customLabels>
+    <customLabels>
+        <label>Prêt à traiter</label>
+        <name>BDL_Status_Ready</name>
+    </customLabels>
+    <customLabels>
+        <label>Erreur</label>
+        <name>BDL_Status_Error</name>
+    </customLabels>
+    <customLabels>
+        <label>Traité</label>
+        <name>BDL_Status_Done</name>
+    </customLabels>
+    <customLabels>
+        <label>En attente</label>
+        <name>BDL_Status_Idle</name>
+    </customLabels>
+    <customLabels>
+        <label>Nouveau compte créé</label>
+        <name>BDL_Result_AccountCreated</name>
+    </customLabels>
+    <customLabels>
+        <label>Compte existant</label>
+        <name>BDL_Result_AccountExisting</name>
+    </customLabels>
+    <customLabels>
+        <label>Nouveau point de livraison créé</label>
+        <name>BDL_Result_PointCreated</name>
+    </customLabels>
+    <customLabels>
+        <label>Point de livraison existant</label>
+        <name>BDL_Result_PointExisting</name>
+    </customLabels>
+    <customLabels>
+        <label>Succès</label>
+        <name>BDL_Toast_SuccessTitle</name>
+    </customLabels>
+    <customLabels>
+        <label>Erreur</label>
+        <name>BDL_Toast_ErrorTitle</name>
+    </customLabels>
+    <customLabels>
+        <label>1 bon de livraison traité.</label>
+        <name>BDL_Toast_ProcessedSingular</name>
+    </customLabels>
+    <customLabels>
+        <label>bons de livraison traités.</label>
+        <name>BDL_Toast_ProcessedPluralSuffix</name>
+    </customLabels>
+    <customLabels>
+        <label>n'ont pas pu être traités — voir les cartes en erreur.</label>
+        <name>BDL_Toast_FailedSuffix</name>
+    </customLabels>
+    <customLabels>
+        <label>Analyse échouée</label>
+        <name>BDL_Error_AnalysisFailed</name>
+    </customLabels>
+    <customLabels>
+        <label>La raison sociale est obligatoire — complétez-la avant de traiter.</label>
+        <name>BDL_Error_CompanyRequired</name>
+    </customLabels>
+    <customLabels>
+        <label>Localisation</label>
+        <name>BDL_Map_Title</name>
+    </customLabels>
+    <customLabels>
+        <label>Aucune adresse à afficher sur la carte.</label>
+        <name>BDL_Map_Empty</name>
+    </customLabels>
+</Translations>

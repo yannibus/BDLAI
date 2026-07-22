@@ -1,0 +1,27 @@
+<template>
+    <div
+        class={zoneClass}
+        ondragenter={handleDragEnter}
+        ondragover={handleDragOver}
+        ondragleave={handleDragLeave}
+        ondrop={handleDrop}
+        onclick={handleClick}
+        role="button"
+        tabindex="0"
+        onkeydown={handleKeydown}
+    >
+        <div class="bdl-dropzone__inner">
+            <lightning-icon icon-name="utility:upload" size="large" alternative-text=""></lightning-icon>
+            <p class="bdl-dropzone__title">{label.title}</p>
+            <p class="bdl-dropzone__hint">{label.hint}</p>
+        </div>
+        <input
+            type="file"
+            accept=".pdf,image/*"
+            multiple
+            class="bdl-dropzone__input"
+            lwc:ref="fileInput"
+            onchange={handleFileChange}
+        />
+    </div>
+</template>

@@ -1,0 +1,55 @@
+<template>
+    <lightning-card icon-name="standard:document" class="bdl-capture">
+        <span slot="title" class="slds-text-heading_small">{label.title}</span>
+
+        <template lwc:if={hasCards}>
+            <div slot="actions" class="bdl-capture__counter" aria-live="polite">
+                <lightning-badge label={counterBadge}></lightning-badge>
+            </div>
+        </template>
+
+        <div class="slds-card__body slds-card__body_inner">
+            <p class="bdl-capture__subtitle slds-m-bottom_small">{label.subtitle}</p>
+
+            <template lwc:if={noCards}>
+                <c-bdl-drop-zone onfilesselected={handleFilesSelected}></c-bdl-drop-zone>
+            </template>
+
+            <template lwc:if={hasCards}>
+                <div class="bdl-capture__toolbar slds-m-bottom_small">
+                    <lightning-button variant="neutral" label={label.addMore} icon-name="utility:add" onclick={handleAddMore}></lightning-button>
+                    <lightning-button variant="destructive-text" label={label.clearAll} icon-name="utility:delete" onclick={handleClearAll}></lightning-button>
+                </div>
+                <input type="file" accept=".pdf,image/*" multiple class="bdl-capture__hidden-input" lwc:ref="hiddenInput" onchange={handleHiddenInputChange} />
+
+                <div class="bdl-capture__grid">
+                    <template for:each={cards} for:item="card">
+                        <c-bdl-delivery-card
+                            key={card.id}
+                            card={card}
+                            onfieldchange={handleFieldChange}
+                            onremove={handleRemove}
+                            onretry={handleRetry}
+                        ></c-bdl-delivery-card>
+                    </template>
+                </div>
+            </template>
+        </div>
+
+        <template lwc:if={hasCards}>
+            <div slot="footer" class="bdl-capture__footer">
+                <div class="bdl-capture__footer-info">
+                    <template lwc:if={readyCount}>
+                        <lightning-icon icon-name="utility:info" size="x-small" alternative-text=""></lightning-icon>
+                        <span>{readyInfoText}</span>
+                    </template>
+                    <template lwc:elseif={processingCount}>
+                        <lightning-spinner size="small" alternative-text={label.processingAlt}></lightning-spinner>
+                        <span>{label.analyzing}</span>
+                    </template>
+                </div>
+                <lightning-button variant="brand" label={processButtonLabel} icon-name="utility:new" disabled={cannotProcess} onclick={handleProcessAll}></lightning-button>
+            </div>
+        </template>
+    </lightning-card>
+</template>

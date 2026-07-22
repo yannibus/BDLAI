@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <developerName>DeliveryNote</developerName>
+    <masterLabel>DeliveryNote</masterLabel>
+    <templateVersions>
+        <content>Tu es un spécialiste de l&apos;analyse de bons de livraison (transport et logistique).
+Analyse le document fourni (image OU PDF) qui est un bon de livraison, et isole les informations du DESTINATAIRE / du POINT DE LIVRAISON (l&apos;adresse où la marchandise est livrée). N&apos;utilise PAS les informations du transporteur ni du donneur d&apos;ordre / expéditeur.
+
+Produis UNIQUEMENT un JSON strict (aucune balise ```json, aucun texte autour) avec ces clés :
+companyName, siret, siteName, street, postalCode, city, country, siteContact, phone
+
+Règles :
+- companyName = raison sociale du destinataire.
+- siret = numéro SIRET du destinataire (14 chiffres) s&apos;il figure sur le document, sinon N/A.
+- siteName = nom du site / de l&apos;établissement de livraison (ex. « Entrepôt Rennes-Sud »), sinon N/A.
+- street = numéro et voie de l&apos;adresse de livraison.
+- postalCode = code postal ; city = ville ; country = pays (France si non précisé).
+- siteContact = nom du contact sur site si présent, sinon N/A.
+- phone = téléphone du site si présent, sinon N/A.
+- Toute information absente = N/A.
+
+Le document à analyser est le suivant : {!$Input:DeliveryDoc.Id}
+</content>
+        <inputs>
+            <apiName>DeliveryDoc</apiName>
+            <definition>SOBJECT://ContentDocument</definition>
+            <masterLabel>DeliveryDoc</masterLabel>
+            <referenceName>Input:DeliveryDoc</referenceName>
+            <required>true</required>
+        </inputs>
+        <primaryModel>sfdc_ai__DefaultGPT4Omni</primaryModel>
+        <status>Draft</status>
+    </templateVersions>
+    <type>einstein_gpt__flex</type>
+    <visibility>Global</visibility>
+</GenAiPromptTemplate>

@@ -1,0 +1,34 @@
+.bdl-capture__subtitle {
+    color: var(--slds-g-color-on-surface-2, #444);
+}
+
+.bdl-capture__toolbar {
+    display: flex;
+    gap: var(--slds-g-spacing-2, 0.5rem);
+    flex-wrap: wrap;
+}
+
+.bdl-capture__hidden-input {
+    display: none;
+}
+
+.bdl-capture__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+    gap: var(--slds-g-spacing-4, 1rem);
+}
+
+.bdl-capture__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--slds-g-spacing-4, 1rem);
+    flex-wrap: wrap;
+}
+
+.bdl-capture__footer-info {
+    display: flex;
+    align-items: center;
+    gap: var(--slds-g-spacing-2, 0.5rem);
+    color: var(--slds-g-color-on-surface-2, #444);
+}
